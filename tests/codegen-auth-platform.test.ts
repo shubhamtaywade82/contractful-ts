@@ -242,11 +242,11 @@ describe('generated platform client compiles', () => {
           compilerOptions: {
             strict: true,
             target: 'ES2022',
+            lib: ['ES2022', 'DOM'],
             module: 'NodeNext',
             moduleResolution: 'NodeNext',
             noEmit: true,
             skipLibCheck: true,
-            baseUrl: '.',
             paths: {
               'contractful-ts': ['../../../dist/index.d.ts'],
               'contractful-ts/events': ['../../../dist/events/index.d.ts'],
