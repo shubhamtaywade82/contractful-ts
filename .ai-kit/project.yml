@@ -1,0 +1,14 @@
+schemaVersion: 1
+name: contractful-ts
+kind: library
+stack:
+  - node-typescript
+commands:
+  test:
+    - ['npm', 'test']
+  typecheck:
+    - ['npm', 'run', 'typecheck']
+  build:
+    - ['npm', 'run', 'build']
+release:
+  channel: npm
