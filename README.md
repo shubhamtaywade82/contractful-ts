@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/shubhamtaywade82/contractful-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhamtaywade82/contractful-ts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](./package.json)
+[![Node](https://img.shields.io/badge/node-%3E%3D22.12-brightgreen)](./package.json)
 
 **Contract-first HTTP and WebSocket client for TypeScript.** Declare the shape of an API — verbs and paths, event channels, typed parameters, expected responses — and get fully typed client methods with validation, auth, retries, circuit breakers and rate limiting. Ships with `contractful-gen`, a universal generator that turns OpenAPI, AsyncAPI, Postman Collections and GraphQL SDL into typed clients, in the spirit of [binance-connector-js](https://github.com/binance/binance-connector-js).
 
@@ -23,7 +23,7 @@ The core idea survives the port unchanged: **closed request schemas** reject bad
 ## Install
 
 ```bash
-npm install contractful-ts   # Node 18+; axios ships as a dependency, `ws` is an optional peer for Node < 22
+npm install contractful-ts   # Node 22.12+; axios ships as a dependency. `ws` is an optional peer, needed only to send WebSocket upgrade headers (`header` auth or `authProvider` headers) or when the global `WebSocket` is disabled
 ```
 
 ## Quick start
@@ -386,7 +386,7 @@ The runtime underneath is production-shaped, not a thin wrapper:
 - **Heartbeats** with a liveness timeout that force-closes dead connections.
 - **Topic routing** — exact topics, `:param` patterns (`order/:id/created`), single-segment `*` and the global `*` wildcard.
 - **Envelopes are configurable** — the default is JSON `{ topic, payload }`; swap `publishEnvelope` / `topicExtractor` / `payloadExtractor` for Socket.IO-style `{ event, data }` or anything else, and inject a `socketFactory` to adapt any transport.
-- **Every auth mode that matters** — `query`, `subprotocol`, `connect-message`, `ticket` (one-time ticket via `tokenProvider`) and `header` (works through the default factory on Node whenever the optional `ws` peer is installed — including Node 22+, where the built-in `WebSocket` cannot set upgrade headers), plus a full `authProvider` integration where `getAuth({ transport: 'websocket', ... })` decides the material per (re)connection. Browsers cannot set headers on the WebSocket upgrade — the browser-safe modes are the defaults.
+- **Every auth mode that matters** — `query`, `subprotocol`, `connect-message`, `ticket` (one-time ticket via `tokenProvider`) and `header` (on Node this needs the optional `ws` peer, because the built-in `WebSocket` cannot set upgrade headers), plus a full `authProvider` integration where `getAuth({ transport: 'websocket', ... })` decides the material per (re)connection. Browsers cannot set headers on the WebSocket upgrade — the browser-safe modes are the defaults.
 - **Close-code policy** — private-use codes are convention: `4001` (token expired) triggers `authProvider.handleUnauthorized` and reconnects only on a successful refresh; `4003` / `4004` surface as a terminal `WebSocketApiError` without retrying. `onAuthStateChanged` proactively reconnects with fresh credentials before the server notices an expiry.
 - **Server-side subscriptions** — set `subscribeEnvelope` / `unsubscribeEnvelope` and every registered pattern is (re)sent after each reconnect from the refcounted registry.
 - **Event ids** — envelopes carrying `.id` / `.eventId` are tracked in `getLastEventId()` and handed to handlers via `ctx.eventId`, so you can catch up over REST after a disconnect (`GET /events?since=<lastId>`). Don't assume exactly-once delivery; make consumers idempotent.

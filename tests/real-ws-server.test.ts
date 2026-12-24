@@ -1,7 +1,7 @@
 /**
  * Real-transport integration tests for the events runtime: an actual
  * `ws` WebSocketServer on 127.0.0.1 and the DEFAULT socket factory
- * (global `WebSocket` on Node 22+, lazily imported `ws` on Node 18) —
+ * (the built-in global `WebSocket` on Node 22+) —
  * real TCP, real frames, real close codes.
  *
  * The `FakeSocket` unit tests pin the state machine deterministically;
@@ -59,9 +59,9 @@ describe('events runtime against a real WebSocket server', () => {
     await client.disconnect();
   });
 
-  it('falls back to the lazy ws import when no global WebSocket exists (the Node 18 path)', async () => {
-    // Node 22+ ships a global WebSocket; hiding it reproduces the Node 18
-    // situation, where the default factory must lazily `import('ws')`.
+  it('falls back to the lazy ws import when no global WebSocket exists', async () => {
+    // Node 22+ ships a global WebSocket; hiding it exercises the fallback,
+    // where the default factory must lazily `import('ws')`.
     await withGlobalWebSocket(undefined, async () => {
       const client = new EventsClient({ url: server.url });
       await client.connect();

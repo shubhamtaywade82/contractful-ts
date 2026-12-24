@@ -3,7 +3,7 @@
 # Publishes with npm trusted publishing (OIDC): no npm token is used.
 #
 # Jobs, so the OIDC token is never in a job that runs repository code:
-#   verify  - no id-token. Build, typecheck, and tests on Node 18-24.
+#   verify  - no id-token. Build, typecheck, and tests on Node 22, 24 and 26.
 #   package - no id-token. Builds and checks on Node 22, packs the tarball, and checksums it.
 #   publish - id-token only. Downloads that tarball, checks the checksum, and publishes
 #             the exact file with --ignore-scripts. It runs no project script.
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [18, 20, 22, 24]
+        node: [22, 24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

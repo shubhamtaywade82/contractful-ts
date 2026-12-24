@@ -5,7 +5,8 @@
     ".": {
       "release-type": "node",
       "include-component-in-tag": false,
-      "skip-changelog": true
+      "skip-changelog": true,
+      "bump-minor-pre-major": true
     }
   },
   "pull-request-title-pattern": "chore: release ${version}"
