@@ -25,7 +25,7 @@ either one command or fully automatic once the `NPM_TOKEN` secret exists.
 ## Every release
 
 1. **Land the changes.** All work merged to `main`, CI green on the
-   Node 18/20/22/24 matrix (build + typecheck + tests).
+   Node 22/24/26 matrix (build + typecheck + tests).
 2. **Update the version + changelog.**
    - `package.json` → `version`
    - `CHANGELOG.md` → new section at the top

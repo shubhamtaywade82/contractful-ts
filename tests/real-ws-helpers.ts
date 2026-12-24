@@ -2,9 +2,9 @@
  * A genuine `ws` WebSocketServer bound to 127.0.0.1:<ephemeral> — the
  * "independent implementation" side of the events-runtime integration tests.
  *
- * The client under test connects through the DEFAULT socket factory (global
- * `WebSocket` on Node 22+, lazily imported `ws` on Node 18), so these tests
- * exercise real sockets, real frames and real close codes end to end.
+ * The client under test connects through the DEFAULT socket factory (the
+ * global `WebSocket` on Node 22+), so these tests exercise real sockets, real
+ * frames and real close codes end to end.
  */
 
 import type { IncomingMessage } from 'node:http';
@@ -165,10 +165,3 @@ export async function waitForConnections(
 ): Promise<void> {
   await waitFor(() => server.connections.length >= count, timeoutMs, 5);
 }
-
-/**
- * True when the running Node provides a global `WebSocket` (22+). On Node 18
- * the default factory takes the lazily-imported `ws` path instead — the CI
- * matrix covers both.
- */
-export const NODE_HAS_GLOBAL_WEBSOCKET = typeof globalThis.WebSocket === 'function';

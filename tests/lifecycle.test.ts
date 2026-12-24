@@ -401,7 +401,7 @@ describe('connect-timeout against a standard-constructor zombie socket', () => {
    * servers that accept TCP but never complete the upgrade: `close()`
    * during CONNECTING cannot abort the handshake, so `onclose` never
    * fires and a naive implementation waits forever. (`ws` aborts
-   * immediately — which is why Node 18/20 CI jobs never saw this.)
+   * immediately, so only the standard global `WebSocket` can hit this.)
    */
   it('force-recovers when the timed-out socket never produces onclose', async () => {
     let created = 0;
