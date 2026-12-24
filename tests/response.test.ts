@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   AuthorizationError,
   HttpStatusError,
@@ -142,10 +142,15 @@ describe('parseRetryAfter', () => {
   });
 
   it('parses HTTP dates', () => {
-    const future = new Date(Date.now() + 5_000).toUTCString();
-    const ms = parseRetryAfter(future);
-    expect(ms).toBeGreaterThan(4_000);
-    expect(ms).toBeLessThanOrEqual(5_000);
+    // toUTCString() drops milliseconds, so on a real clock the delay can land on exactly 4000.
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-01-01T00:00:00.000Z'));
+      const future = new Date(Date.now() + 5_000).toUTCString();
+      expect(parseRetryAfter(future)).toBe(5_000);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('returns undefined for garbage', () => {
